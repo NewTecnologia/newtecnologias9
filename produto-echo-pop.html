@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Echo Pop — NewTecnologias</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="container">
+  <a href="/" class="logo"><img src="assets/img/logo.png" alt="NewTecnologias"></a>
+  <a id="buyBtn" class="btn btn-primary" href="#" target="_blank" rel="noopener">Comprar agora</a>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="bg"></div>
+    <div class="content">
+      <h1 id="title">Echo Pop</h1>
+      <p class="price" id="price">R$ 0,00</p>
+      <div class="badges">
+        <span class="badge">🚚 Frete grátis</span>
+        <span class="badge">💳 Pagamento protegido</span>
+        <span class="badge">⚡ Envio imediato</span>
+      </div>
+      
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card"><h3>Detalhes</h3><p>Qualidade premium e garantia de satisfação.</p></div>
+    <div class="card"><img id="detailImg" src="" alt="Echo Pop detalhe"></div>
+  </section>
+</main>
+
+<div class="toast"></div>
+<footer><p><strong>Frete grátis</strong> em todo o Brasil — <span>Tech de Impacto</span></p></footer>
+
+<script>
+fetch('assets/data/echo-pop.json').then(r=>r.json()).then(d=>{
+  const bg = document.querySelector('.hero .bg');
+  bg.innerHTML = d.images.map((s,i)=>`<img src="${s}" class="${i===0?'active':''}" style="opacity:${i===0?1:0}">`).join('');
+  startCarousel('.hero .bg');
+  document.getElementById('title').textContent = d.title || 'Echo Pop';
+  document.getElementById('price').textContent = d.price || '';
+  document.getElementById('detailImg').src = d.images[0];
+  document.getElementById('buyBtn').href = d.buy_link || '#';
+});
+</script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
